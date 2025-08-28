@@ -15,6 +15,7 @@ Key features include:
 
 ## Project Structure
 
+'''
 langgraph-agent/
 │
 ├── src/ # Python source code for the agent
@@ -22,9 +23,7 @@ langgraph-agent/
 ├── requirements.txt # Python dependencies
 ├── README.md # This file
 └── .venv/ # Virtual environment (excluded from Git)
-
-yaml
-Copy code
+---yaml
 
 ---
 
@@ -41,34 +40,30 @@ Copy code
 ## Setup Instructions
 
 1. **Clone the repository**  
-``bash
+``
 git clone https://github.com/AtulC137/Lang-Graph-Agent-Customer-Service.git
 cd Lang-Graph-Agent-Customer-Service
 Create a virtual environment and activate it
-``bash
+``
 
-Copy code
 python -m venv venv
 # Windows
 venv\Scripts\activate
 # macOS/Linux
 source venv/bin/activate
-Install dependencies
 
-bash
-Copy code
+
+**Install dependencies**
+
 pip install -r requirements.txt
 Configure environment variables (if any)
 Example .env file:
 
 ini
-Copy code
 DATABASE_URL=<your_database_url>
 OPENAI_API_KEY=<your_openai_api_key>
 Run the agent
 
-bash
-Copy code
 python src/main.py
 Usage
 Load documents or datasets into the vector database.
