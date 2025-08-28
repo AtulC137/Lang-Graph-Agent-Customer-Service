@@ -39,7 +39,7 @@ class MCPClient:
         except Exception as e:
             logger.error(f"Error executing {ability_name} on {self.name}: {e}")
             state.setdefault("_errors", []).append(str(e))
-            return state  # ✅ return state (not final_payload!)
+            return state  # return state even on error
 
 # instantiate clients
 COMMON = MCPClient("COMMON")
@@ -80,7 +80,7 @@ def run_agent(input_payload: Dict[str, Any], config_path="stages.yaml"):
                 state = client.execute(name, state, ability_cfg)
                 logger.info(f"Executed {name} via {client.name}")
         else:
-            # DECISION stages
+            # DECIDE (non-deterministic)
             eval_ab = next((a for a in abilities if a["name"]=="solution_evaluation"), None)
             if eval_ab:
                 state = route_to_client(eval_ab.get("server")).execute(eval_ab["name"], state, eval_ab)
@@ -100,9 +100,6 @@ def run_agent(input_payload: Dict[str, Any], config_path="stages.yaml"):
 
         logger.info(f"State snapshot: keys={list(state.keys())[:8]}")
 
-    # finalization: ensure output_payload runs if not explicitly called
-    if not state.get("final_payload"):
-        state = COMMON.execute("output_payload", state, {})
-
     logger.info("Agent run complete")
-    return state.get("final_payload", {})  # ✅ only return final_payload
+    # Return the FULL state; API layer can pick final_payload
+    return state

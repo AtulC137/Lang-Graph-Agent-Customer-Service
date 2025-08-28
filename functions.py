@@ -255,7 +255,6 @@ def trigger_notifications(state: Dict[str, Any], params=None):
 # ---------------- COMPLETE ---------------- #
 def output_payload(state: Dict[str, Any], params=None):
     logger.info("output_payload")
-
     # Deduplicate KB hits
     seen = set()
     clean_hits = []
@@ -273,16 +272,12 @@ def output_payload(state: Dict[str, Any], params=None):
         "description": state.get("parsed_request",{}).get("description"),
         "decision": state.get("decision"),
         "response": state.get("generated_response"),
-        "attached_data": clean_hits[:3],  # only top 3 unique chunks
+        "attached_data": clean_hits[:3],
         "notifications": state.get("notifications", {})
     }
-
-    # Only keep the clean final payload
-    state.clear()
+    # IMPORTANT: keep full state; add final_payload key
     state["final_payload"] = final
-    return state["final_payload"]
-
-
+    return state  # <-- DO NOT return 'final' (this keeps the whole state)
 
 # ---------------- Utility ---------------- #
 def _safe_extract_json(text: str):
