@@ -1,0 +1,35 @@
+Sample FAQ for Customer Support Agent
+Account & Login
+Q: How do I reset my password?
+A: Click 'Forgot Password' on the login page and follow the instructions sent to your registered email.
+
+Q: I can't log in to my account. What should I do?
+A: Make sure your email and password are correct. If problems persist, contact support.
+
+Service & Troubleshooting
+Q: How can I track my service request?
+A: Use your ticket ID to check status in the support portal or contact customer service.
+
+Q: My resolution is taking longer than expected. What should I do?
+A: Please reply to your support ticket or escalate through the contact form for urgent issues.
+
+Product Information
+Q: Where can I find documentation for my product?
+A: Product manuals and documentation are available in the Help section of our website.
+
+Q: What is your refund policy?
+A: Refunds are processed within 7 business days for eligible cases. See our Return/Refund Policy for details.
+
+Billing & Payments
+Q: How do I update my billing information?
+A: Navigate to 'Account Settings' to update payment details. For issues, contact billing support.
+
+Q: Can I get an invoice for my transaction?
+A: Yes, invoices are available for download from your account dashboard after every purchase.
+
+General Queries
+Q: How do I contact customer support?
+A: You can email us at support@yourdomain.com or call our hotline during business hours.
+
+Q: What should I do if my issue is not listed here?
+A: Submit your question via our support form; our team will respond promptly.

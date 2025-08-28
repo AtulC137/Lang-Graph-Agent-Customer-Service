@@ -1,0 +1,95 @@
+stages:
+  - id: 1
+    name: INTAKE
+    mode: deterministic
+    abilities:
+      - name: accept_payload
+        server: COMMON
+
+  - id: 2
+    name: UNDERSTAND
+    mode: deterministic
+    abilities:
+      - name: parse_request_text
+        server: COMMON
+      - name: extract_entities
+        server: ATLAS
+
+  - id: 3
+    name: PREPARE
+    mode: deterministic
+    abilities:
+      - name: normalize_fields
+        server: COMMON
+      - name: enrich_records
+        server: ATLAS
+      - name: add_flags_calculations
+        server: COMMON
+
+  - id: 4
+    name: ASK
+    mode: deterministic
+    abilities:
+      - name: clarify_question
+        server: ATLAS
+
+  - id: 5
+    name: WAIT
+    mode: deterministic
+    abilities:
+      - name: extract_answer
+        server: ATLAS
+      - name: store_answer
+        server: COMMON
+
+  - id: 6
+    name: RETRIEVE
+    mode: deterministic
+    abilities:
+      - name: knowledge_base_search   # now queries Atlas KB
+        server: ATLAS
+      - name: store_data
+        server: COMMON
+
+  - id: 7
+    name: DECIDE
+    mode: nondeterministic
+    abilities:
+      - name: solution_evaluation
+        server: COMMON
+      - name: escalation_decision
+        server: ATLAS
+      - name: update_payload
+        server: COMMON
+
+  - id: 8
+    name: UPDATE
+    mode: deterministic
+    abilities:
+      - name: update_ticket
+        server: ATLAS
+      - name: close_ticket
+        server: ATLAS
+
+  - id: 9
+    name: CREATE
+    mode: deterministic
+    abilities:
+      - name: response_generation
+        server: COMMON
+
+  - id: 10
+    name: DO
+    mode: deterministic
+    abilities:
+      - name: execute_api_calls
+        server: ATLAS
+      - name: trigger_notifications
+        server: ATLAS
+
+  - id: 11
+    name: COMPLETE
+    mode: deterministic
+    abilities:
+      - name: output_payload
+        server: COMMON

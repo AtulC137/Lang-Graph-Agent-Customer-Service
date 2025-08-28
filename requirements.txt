@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+requests
+PyYAML
+openai
+scikit-learn
+numpy
+# Optional FAISS (if you prefer): faiss-cpu
